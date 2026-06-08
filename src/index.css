@@ -1,3 +1,33 @@
-li {
-    list-style-type: none;
+:root {
+  /* Фоны */
+  --bg-main: #f4f6f8; /* Мягкий серый фон для всей страницы body */
+  --bg-card: #ffffff; /* Чистый белый фон для карточки .todo-card */
+  --bg-item: #f8fafc; /* Слегка сероватый фон для самих задач .todo-item */
+
+  /* Текст */
+  --text-main: #1e293b; /* Темно-синий/черный для заголовков */
+  --text-muted: #64748b; /* Блеклый серый для подсказок или второстепенного текста */
+
+  /* Акценты (Кнопки, фокусы) */
+  --accent: #4f46e5; /* Насыщенный фиолетовый */
+  --accent-hover: #4338ca; /* Чуть темнее при наведении мышкой */
+  --border: #e2e8f0; /* Цвет рамочки у инпута */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, var(--bg-main) 0%, #e8eef7 100%);
+  color: var(--text-main);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 100vh;
 }

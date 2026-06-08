@@ -1,10 +1,27 @@
 import { useEffect, useState } from 'react'
 
+import TodoTitle from './components/TodoTitle'
+
 import TodoItem  from './components/TodoItem'
+
+import TodoForm from './components/TodoForm'
+
+import TodoList from './components/TodoList'
+
+import './index.css'
 
 import './App.css'
 
+
+
+
+
+
+
 function App() {
+
+
+
 
   const [text, setText] = useState('')
 
@@ -88,23 +105,15 @@ function App() {
 
       <div className="todo__container">
 
-        <h1 className='todo__title'>To Do List</h1>
-
-        <div className='todo__actions'> 
-
-          <input className='todo__input' value={text} onChange={(e) => setText(e.target.value)} placeholder='New task title'/>
-
-          <button className={`todo__button ${text.trim() ? 'todo__button--active' : ''}`} onClick={addTodo}>Add</button>
-
-        </div>
         
 
+        <TodoTitle/>
 
-        <ul className='todo__list'>
-          {todos.map((todo) => (
-            <TodoItem key={todo.id} todo={todo} onDelete={deleteTodo} onToggle = {toggleTodo}/>
-          ))}
-        </ul>
+      
+        <TodoForm text={text} setText={setText} addTodo={addTodo}/>
+
+
+        <TodoList todos={todos} onDelete={deleteTodo} onToggle={toggleTodo}/>
 
 
 
